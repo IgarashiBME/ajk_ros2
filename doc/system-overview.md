@@ -43,8 +43,9 @@ ntrip_client                 ┌─────────┴──────
 ボートなど別の機体と同じ PC で実機制御を行わないこと。
 
 `ajk_engine` は保存しないパラメータとして扱い、`enable_ajk_params:=true` のときだけ QGC に表示する
-（deploy の `launch_mavlink.sh` で指定済み）。ブリッジ側の対応は作業中で、対応前のブリッジでは
-この引数は無視される。
+（deploy の `launch_mavlink.sh` で指定済み）。ブリッジは起動時に必ず 0 から始め、保存ファイルにも書かない。
+ajk_driver は `/parameter_events` での即時反映に加え、1 秒ごとにブリッジへ値を問い合わせ、
+ブリッジの停止・再起動や `ajk_engine` 未公開のときはエンジン OFF にする。
 
 ## 既知の制約
 

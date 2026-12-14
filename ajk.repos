@@ -16,7 +16,7 @@ repositories:
   mavlink_ros2_bridge:
     type: git
     url: https://github.com/IgarashiBME/mavlink_ros2_bridge.git
-    version: main
+    version: feature/ajk-support   # ajk_engine 対応の開発中。main にマージ後は main に戻す
   look_ahead_control:
     type: git
     url: https://github.com/IgarashiBME/look_ahead_control.git
