@@ -52,6 +52,9 @@ ajk_driver は `/parameter_events` での即時反映に加え、1 秒ごとに�
 - QGC との通信が切れても自律走行は止まらない（ブリッジに通信途絶の監視がない）。
 - `ublox_gnss_driver` はアンテナ位置の補正で roll=pitch=0 を仮定しており、傾斜地では
   アンテナ高に応じて水平位置がずれる。
-- `look_ahead_control` は常に前進で追従する（後退走行なし）。
+- 後退走行は look_ahead_control の作業ブランチ `feature/backward` で対応中（`allow_backward:=1.0` は
+  `launch_look_ahead.sh` で指定済み。対応前の look_ahead_control では無視され、前進のみ）。
+  AJK の旋回値は後退中も左右の意味が変わらないため、ajk_driver が後退中だけ旋回値を反転する
+  （`reverse_steering_flip`、既定 true。ROS 1 と同じ動作）。
 - 無線は一方向で、AJK からの応答（エンジン状態など）は取得できない。送信が止まったときの
   停止は AJK 側の通信途絶処理に依存する。
