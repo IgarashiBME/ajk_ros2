@@ -1,0 +1,31 @@
+# AJK workspace sources. Import with:
+#   vcs import --recursive src < ajk.repos
+repositories:
+  bme_common_msgs:
+    type: git
+    url: https://github.com/IgarashiBME/bme_common_msgs.git
+    version: main
+  ublox_gnss_driver:
+    type: git
+    url: https://github.com/IgarashiBME/ublox_gnss_driver.git
+    version: main
+  ntrip_client:
+    type: git
+    url: https://github.com/IgarashiBME/ntrip_client.git
+    version: main
+  mavlink_ros2_bridge:
+    type: git
+    url: https://github.com/IgarashiBME/mavlink_ros2_bridge.git
+    version: main
+  look_ahead_control:
+    type: git
+    url: https://github.com/IgarashiBME/look_ahead_control.git
+    version: main
+  ajk_driver:
+    type: git
+    url: https://github.com/IgarashiBME/ajk_driver.git
+    version: main
+  roboteq_driver:
+    type: git
+    url: https://github.com/IgarashiBME/roboteq_driver.git
+    version: main

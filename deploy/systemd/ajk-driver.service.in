@@ -1,0 +1,17 @@
+[Unit]
+Description=AJK TWE-Lite driver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+ExecStart=@WS_DIR@/deploy/scripts/launch_ajk_driver.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
